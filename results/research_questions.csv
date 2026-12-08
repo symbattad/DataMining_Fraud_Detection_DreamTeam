@@ -1,0 +1,5 @@
+RQ,Answer,Evidence
+RQ1: Does the average amount differ between merchant categories?,Yes,"ANOVA F = 1,679, p < 1e-16; small effect size η² = 0.017 (explains 1.7% of variance). Levene p < 1e-16 (unequal variances), confirmed by Welch's ANOVA (Part A) and Kruskal-Wallis (p < 1e-16)."
+RQ2: Does fraud happen more often at night?,Yes,Fraud rate 2.09% at night (22:00-03:59) vs 0.12% during the day (~18.1x higher); `hour` is #4 and `is_night` is #10 of 27 by permutation importance.
+RQ3: Do engineered contextual & behavioural features improve PR-AUC?,Yes,"3-step ablation on Random Forest (chronological validation PR-AUC): original 0.796 → +contextual (time, age) 0.926 → +behavioural (card history) 0.930 (in Part B LogReg, contextual features jump PR-AUC 0.261 → 0.465 while non-linear behavioural interactions primarily benefit trees)."
+RQ4: Which decision threshold gives the bank the lowest expected loss?,0.02,"Expected cost ($531/FN, $5/FP) minimized at 0.02 (Bayes optimum ≈ 0.009). On test, expected loss drops from $1,140,007 to $89,113 (92.2% saved); actual missed-fraud dollars + review cost drop from $1,133,325 to $39,548 (96.5% saved)."
